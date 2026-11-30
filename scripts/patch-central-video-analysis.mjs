@@ -49,16 +49,8 @@ if(!app.includes("async function runCoachVideoAnalysis(event)")) {
     "function renderOperationalModules() {\n  refreshOperationalSelects();\n  populateCoachVideoAssetOptions();","actualización del selector de videos");
   app=replaceOnce(app,"$('loginBtn').addEventListener('click', signIn);",code+"\n$('loginBtn').addEventListener('click', signIn);","motor de videoanálisis");
   app=replaceOnce(app,"$('athleteVideoForm').addEventListener('submit', uploadAthleteVideo);",
-    "$('athleteVideoForm').addEventListener('submit', uploadAthleteVideo);\n"+
-    "$('coachVideoAnalysisForm').addEventListener('submit', runCoachVideoAnalysis);\n"+
-    "$('coachVideoSave').addEventListener('click', saveCoachVideoAnalysis);\n"+
-    "$('coachVideoAthlete').addEventListener('change', populateCoachVideoAssetOptions);\n"+
-    "$('coachVideoFile').addEventListener('change', function(){ if ($('coachVideoFile').files.length) $('coachVideoExisting').value = ''; });\n"+
-    "$('coachVideoExisting').addEventListener('change', function(){ if ($('coachVideoExisting').value) $('coachVideoFile').value = ''; });\n"+
-    "$('evaluations').addEventListener('click', function(event){ const button = event.target.closest('[data-open-evaluation-video]'); if (button) showEvaluationVideo(button); });\n"+
-    "$('athleteEvaluations').addEventListener('click', function(event){ const button = event.target.closest('[data-open-athlete-evaluation-video]'); if (button) showEvaluationVideo(button); });\n"+
-    "$('athletes').addEventListener('click', function(event){ const button = event.target.closest('[data-view-athlete-evaluations]'); if (!button) return; $('athleteFilter').value = button.dataset.viewAthleteEvaluations; renderEvaluations(); $('evaluations').scrollIntoView({behavior:'smooth',block:'start'}); });
-    ","eventos de videoanálisis");
+    "$('athleteVideoForm').addEventListener('submit', uploadAthleteVideo);\\n$('coachVideoAnalysisForm').addEventListener('submit', runCoachVideoAnalysis);\\n$('coachVideoSave').addEventListener('click', saveCoachVideoAnalysis);\\n$('coachVideoAthlete').addEventListener('change', populateCoachVideoAssetOptions);\\n$('coachVideoFile').addEventListener('change', function(){ if ($('coachVideoFile').files.length) $('coachVideoExisting').value = ''; });\\n$('coachVideoExisting').addEventListener('change', function(){ if ($('coachVideoExisting').value) $('coachVideoFile').value = ''; });\\n$('evaluations').addEventListener('click', function(event){ const button = event.target.closest('[data-open-evaluation-video]'); if (button) showEvaluationVideo(button); });\\n$('athleteEvaluations').addEventListener('click', function(event){ const button = event.target.closest('[data-open-athlete-evaluation-video]'); if (button) showEvaluationVideo(button); });\\n$('athletes').addEventListener('click', function(event){ const button = event.target.closest('[data-view-athlete-evaluations]'); if (!button) return; $('athleteFilter').value = button.dataset.viewAthleteEvaluations; renderEvaluations(); $('evaluations').scrollIntoView({behavior:'smooth',block:'start'}); });","eventos de videoanálisis");
+
   fs.writeFileSync(appPath,app,"utf8");
 }
 let html=fs.readFileSync(htmlPath,"utf8");
