@@ -54,6 +54,10 @@ jobs:
         run: node scripts/patch-android-ui-argentina-theme.mjs app-source/src/index.html
       - name: Inject functional dashboard and navigation shortcuts
         run: node scripts/patch-android-real-dashboard.mjs app-source/src/index.html
+      - name: Apply operational mobile-first redesign
+        run: node scripts/patch-android-mobile-redesign.mjs app-source/src/index.html
+      - name: Verify mobile redesign injection
+        run: grep -q 'HF_MOBILE_REDESIGN_OPERATIONAL_V1' app-source/src/index.html
       - name: Apply dedicated Jerk video analysis
         run: node scripts/patch-android-jerk-analysis.mjs app-source/src/index.html
       - name: Validate inline JavaScript and exact lift selector
