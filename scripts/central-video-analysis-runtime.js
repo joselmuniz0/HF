@@ -258,7 +258,7 @@ async function showEvaluationVideo(button) {
 }
 
 function hfEvaluationRecord(id){
-  return (data.evaluations||[]).concat((athletePortalData&&athletePortalData.evaluations)||[]).find(function(e){return e.id===id;})||{};
+  return (data.evaluations||[]).concat((typeof athletePortalData!=='undefined'&&athletePortalData.evaluations)||[]).find(function(e){return e.id===id;})||{};
 }
 function hfEnhanceCoachEvaluationCards(){
   document.querySelectorAll('#evaluations [data-open-evaluation-video]').forEach(function(button){
