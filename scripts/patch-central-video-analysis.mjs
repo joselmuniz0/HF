@@ -15,7 +15,7 @@ if(!app.includes("async function runCoachVideoAnalysis(event)")) {
   app=replaceOnce(app,"journal: [] };","journal: [], mediaAssets: [] };","colección de mediaAssets");
   app=replaceOnce(app,
     "sb.from('evaluations').select('id,athlete_id,created_by,lift,created_at,metrics,findings,confidence,frame_count,review_status,coach_feedback,video_name')",
-    "sb.from('evaluations').select('id,athlete_id,created_by,lift,created_at,metrics,findings,confidence,frame_count,review_status,coach_feedback,video_name,media_asset_id')",
+    "sb.from('evaluations').select('id,athlete_id,created_by,lift,created_at,metrics,findings,confidence,frame_count,review_status,coach_feedback,video_name,media_asset_id,coach_correction_exercises,athlete_comment,athlete_comment_at,athlete_comment_by')",
     "identificador del video asociado a la evaluación");
   app=replaceOnce(app,"    data.sessions = sessions.data || [];",
     "    data.sessions = sessions.data || [];\n"+
@@ -33,13 +33,20 @@ if(!app.includes("async function runCoachVideoAnalysis(event)")) {
     "    const videoHtml = mediaAsset ? '<button type=\"button\" class=\"quiet\" data-open-evaluation-video=\"' + esc(e.id) + '\" data-media-asset=\"' + esc(mediaAsset.id) + '\">Ver video asociado</button><div class=\"hf-video-preview\" data-video-preview hidden></div>' : '';\n"+
     "    const metrics = e.metrics || {};","vínculo de video en la evaluación del coach");
   const findingMarker="$"+"{findingHtml}<label>Devolución validada por el coach</label>";
-  app=replaceOnce(app,findingMarker,"$"+"{videoHtml}"+findingMarker,"visualización del video en la ficha del coach");
+  app=replaceOnce(app,findingMarker,
+    "$"+"{videoHtml}"+findingMarker+
+    '<label>Ejercicios correctivos (opcional; uno por línea)<textarea data-coach-correction-exercises="'+ "'"+ "$"+"{esc(e.id)}"+ "'"+'" placeholder="Ej.: Tall Snatch — 3×3">'+
+    (Array.isArray(e.coach_correction_exercises)?e.coach_correction_exercises.join("\\n"):"")+
+    '</textarea></label><button type="button" class="quiet" data-save-correction-exercises="'+ "'"+ "$"+"{esc(e.id)}"+ "'"+'">Guardar ejercicios</button><span class="status" data-correction-status></span>',
+    "ejercicios correctivos opcionales en la ficha del coach");
   app=replaceOnce(app,"    const intervention = d.interventions.find(function(i){ return i.evaluation_id === e.id; });",
     "    const intervention = d.interventions.find(function(i){ return i.evaluation_id === e.id; });\n"+
     "    const mediaAsset = d.mediaAssets.find(function(a){ return a.id === e.media_asset_id; }) || d.mediaAssets.filter(function(a){ return a.athlete_id === e.athlete_id && a.file_name === e.video_name && isVideoMediaAsset(a); }).sort(function(a,b){ return new Date(b.created_at)-new Date(a.created_at); })[0];\n"+
     "    const videoHtml = mediaAsset ? '<button type=\"button\" class=\"quiet\" data-open-athlete-evaluation-video=\"' + esc(e.id) + '\" data-media-asset=\"' + esc(mediaAsset.id) + '\">Ver video del análisis</button><div class=\"hf-video-preview\" data-video-preview hidden></div>' : '';","video visible en portal de atleta");
-  app=replaceOnce(app,'      esc(e.coach_feedback || "El coach todavía no publicó una devolución.") + \'</p>\' +\n',
-    '      esc(e.coach_feedback || "El coach todavía no publicó una devolución.") + \'</p>\' + videoHtml +\n',"enlace al video dentro del portal");
+  app=replaceOnce(app,'      esc(e.coach_feedback || "El coach todavía no publicó una devolución.") + '</p>' + videoHtml +
+      '<section class="athlete-evaluation-comment"><label>Tu comentario<textarea data-athlete-evaluation-comment="'+ "'"+ "$"+"{esc(e.id)}"+ "'"+'" placeholder="Comentario o consulta para tu coach">'+
+      esc(e.athlete_comment || "")+
+      '</textarea></label><button type="button" class="quiet" data-submit-athlete-comment="'+ "'"+ "$"+"{esc(e.id)}"+ "'"+'">Enviar comentario</button><span class="status" data-athlete-comment-status></span></section>' +\n',"enlace al video dentro del portal");
   const athleteRenderStart = app.indexOf("function renderAthletes()");
   const athleteRenderEnd = app.indexOf("function renderEvaluations()", athleteRenderStart);
   if (athleteRenderStart < 0 || athleteRenderEnd < 0) throw new Error("No se encontró renderAthletes");
@@ -59,7 +66,20 @@ if(!app.includes("async function runCoachVideoAnalysis(event)")) {
     "$('coachVideoExisting').addEventListener('change', function(){ if ($('coachVideoExisting').value) $('coachVideoFile').value = ''; });\n"+
     "$('evaluations').addEventListener('click', function(event){ const button = event.target.closest('[data-open-evaluation-video]'); if (button) showEvaluationVideo(button); });\n"+
     "$('athleteEvaluations').addEventListener('click', function(event){ const button = event.target.closest('[data-open-athlete-evaluation-video]'); if (button) showEvaluationVideo(button); });\n"+
-    "$('athletes').addEventListener('click', function(event){ const button = event.target.closest('[data-view-athlete-evaluations]'); if (!button) return; $('athleteFilter').value = button.dataset.viewAthleteEvaluations; renderEvaluations(); $('evaluations').scrollIntoView({behavior:'smooth',block:'start'}); });","eventos de videoanálisis");
+    "$('athletes').addEventListener('click', function(event){ const button = event.target.closest('[data-view-athlete-evaluations]'); if (!button) return; $('athleteFilter').value = button.dataset.viewAthleteEvaluations; renderEvaluations(); $('evaluations').scrollIntoView({behavior:'smooth',block:'start'}); });
+$('evaluations').addEventListener('click', async function(event){
+ const save=event.target.closest('[data-save-correction-exercises]'); if(!save)return;
+ const card=save.closest('.evaluation'),field=card&&card.querySelector('[data-coach-correction-exercises]'),status=card&&card.querySelector('[data-correction-status]');if(!field)return;
+ const exercises=field.value.split(String.fromCharCode(10)).map(x=>x.trim()).filter(Boolean);save.disabled=true;
+ try{const r=await getClient().from('evaluations').update({coach_correction_exercises:exercises}).eq('id',save.dataset.saveCorrectionExercises);if(r.error)throw r.error;if(status){status.textContent='Ejercicios guardados';status.className='status success';}await loadData();}
+ catch(e){if(status){status.textContent='Error: '+(e.message||e);status.className='status error';}}finally{save.disabled=false;}
+});
+$('athleteEvaluations').addEventListener('click', async function(event){
+ const send=event.target.closest('[data-submit-athlete-comment]');if(!send)return;
+ const section=send.closest('.athlete-evaluation-comment'),field=section&&section.querySelector('[data-athlete-evaluation-comment]'),status=section&&section.querySelector('[data-athlete-comment-status]');if(!field)return;send.disabled=true;
+ try{const r=await getClient().from('evaluations').update({athlete_comment:field.value.trim()}).eq('id',send.dataset.submitAthleteComment);if(r.error)throw r.error;if(status){status.textContent='Comentario enviado';status.className='status success';}}
+ catch(e){if(status){status.textContent='Error: '+(e.message||e);status.className='status error';}}finally{send.disabled=false;}
+});","eventos de videoanálisis");
   fs.writeFileSync(appPath,app,"utf8");
 }
 let html=fs.readFileSync(htmlPath,"utf8");
@@ -97,7 +117,7 @@ if(!css.includes(".hf-video-analysis{")) {
     ".hf-video-frames img{display:block;width:100%;border-radius:8px;border:1px solid #dce0df}\n"+
     ".hf-video-frames figcaption{font-size:12px;color:#65716d;margin-top:5px}\n"+
     ".hf-video-preview{margin-top:12px}\n"+
-    ".hf-video-preview video{width:100%;max-height:520px;background:#111;border-radius:8px}\n"+
+    ".hf-video-preview video{width:100%;max-height:520px;background:#111;border-radius:8px}\n.hf-video-analysis textarea,.athlete-evaluation-comment textarea{width:100%;min-height:84px;resize:vertical}\n.athlete-evaluation-comment{border-top:1px solid #e1e6e4;padding-top:10px;margin-top:10px}\n"+
     "@media(max-width:760px){.hf-video-form,.hf-video-frames{grid-template-columns:1fr}.hf-video-actions>*{width:100%}}\n";
 }
 fs.writeFileSync(cssPath,css,"utf8");
