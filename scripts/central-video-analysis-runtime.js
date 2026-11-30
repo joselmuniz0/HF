@@ -256,3 +256,55 @@ async function showEvaluationVideo(button) {
   }catch(error){preview.innerHTML='<p class="status error">No se pudo abrir el video: '+esc(error.message||error)+'</p>';preview.hidden=false;}
   finally{button.disabled=false;}
 }
+
+function hfEvaluationRecord(id){
+  return (data.evaluations||[]).concat((athletePortalData&&athletePortalData.evaluations)||[]).find(function(e){return e.id===id;})||{};
+}
+function hfEnhanceCoachEvaluationCards(){
+  document.querySelectorAll('#evaluations [data-open-evaluation-video]').forEach(function(button){
+    const card=button.closest('.evaluation,article')||button.parentElement,id=button.dataset.openEvaluationVideo;
+    if(!card||card.querySelector('[data-hf-coach-exercises]'))return;
+    const record=hfEvaluationRecord(id),section=document.createElement('section');
+    section.dataset.hfCoachExercises='1';section.className='hf-coach-correction-box';
+    const label=document.createElement('label');label.textContent='Ejercicios correctivos (opcional, uno por línea)';
+    const field=document.createElement('textarea');field.placeholder='Ej.: Tall Snatch — 3×3';field.value=Array.isArray(record.coach_correction_exercises)?record.coach_correction_exercises.map(function(x){return typeof x==='string'?x:(x.name||'');}).join('\n'):'';
+    field.dataset.hfCoachExercises='1';label.appendChild(field);
+    const save=document.createElement('button');save.type='button';save.textContent='Guardar ejercicios';save.className='quiet';save.dataset.hfSaveExercises=id;
+    const status=document.createElement('p');status.className='status';status.dataset.hfCoachExercisesStatus='1';
+    section.append(label,save,status);card.appendChild(section);
+  });
+}
+function hfEnhanceAthleteEvaluationCards(){
+  document.querySelectorAll('#athleteEvaluations [data-open-athlete-evaluation-video]').forEach(function(button){
+    const card=button.closest('.evaluation,article')||button.parentElement,id=button.dataset.openAthleteEvaluationVideo;
+    if(!card||card.querySelector('[data-hf-athlete-comment]'))return;
+    const record=hfEvaluationRecord(id),section=document.createElement('section');section.className='hf-athlete-feedback';section.dataset.hfAthleteComment='1';
+    const exercises=Array.isArray(record.coach_correction_exercises)?record.coach_correction_exercises:[];
+    if(exercises.length){const heading=document.createElement('strong');heading.textContent='Ejercicios correctivos sugeridos';const list=document.createElement('ul');exercises.forEach(function(x){const li=document.createElement('li');li.textContent=typeof x==='string'?x:(x.name||JSON.stringify(x));list.appendChild(li);});section.append(heading,list);}
+    const label=document.createElement('label');label.textContent='Tu comentario o consulta al coach';
+    const field=document.createElement('textarea');field.placeholder='Contale qué sentiste o consultá sobre la devolución';field.value=record.athlete_comment||'';field.dataset.hfAthleteComment='1';label.appendChild(field);
+    const send=document.createElement('button');send.type='button';send.className='quiet';send.textContent='Enviar comentario';send.dataset.hfSendAthleteComment=id;
+    const status=document.createElement('p');status.className='status';status.dataset.hfAthleteCommentStatus='1';
+    section.append(label,send,status);card.appendChild(section);
+  });
+}
+function hfInstallEvaluationFeedback(){
+  const coach=document.getElementById('evaluations'),athlete=document.getElementById('athleteEvaluations');
+  const refresh=function(){hfEnhanceCoachEvaluationCards();hfEnhanceAthleteEvaluationCards();};
+  refresh();
+  if(window.MutationObserver){if(coach)new MutationObserver(refresh).observe(coach,{childList:true,subtree:true});if(athlete)new MutationObserver(refresh).observe(athlete,{childList:true,subtree:true});}
+  document.addEventListener('click',async function(event){
+    const save=event.target.closest('[data-hf-save-exercises]');if(save){
+      const section=save.closest('[data-hf-coach-exercises]'),field=section&&section.querySelector('[data-hf-coach-exercises]'),status=section&&section.querySelector('[data-hf-coach-exercises-status]');if(!field)return;
+      const items=field.value.split(String.fromCharCode(10)).map(function(v){return v.trim();}).filter(Boolean);save.disabled=true;
+      try{const r=await getClient().from('evaluations').update({coach_correction_exercises:items}).eq('id',save.dataset.hfSaveExercises);if(r.error)throw r.error;if(status){status.textContent='Ejercicios guardados';status.className='status success';}await loadData();}
+      catch(e){if(status){status.textContent='No se pudo guardar: '+(e.message||e);status.className='status error';}}finally{save.disabled=false;}
+    }
+    const send=event.target.closest('[data-hf-send-athlete-comment]');if(send){
+      const section=send.closest('[data-hf-athlete-comment]'),field=section&&section.querySelector('[data-hf-athlete-comment]'),status=section&&section.querySelector('[data-hf-athlete-comment-status]');if(!field)return;send.disabled=true;
+      try{const r=await getClient().from('evaluations').update({athlete_comment:field.value.trim()}).eq('id',send.dataset.hfSendAthleteComment);if(r.error)throw r.error;if(status){status.textContent='Comentario enviado al coach';status.className='status success';}}
+      catch(e){if(status){status.textContent='No se pudo enviar: '+(e.message||e);status.className='status error';}}finally{send.disabled=false;}
+    }
+  });
+}
+hfInstallEvaluationFeedback();
