@@ -24,6 +24,7 @@ on:
       - 'scripts/patch-android-central-cache.mjs'
       - 'scripts/patch-android-ui-argentina-theme.mjs'
       - 'scripts/patch-android-real-dashboard.mjs'
+      - 'scripts/patch-android-mobile-redesign.mjs'
       - 'android/signing/**'
       - 'scripts/build-central-config.mjs'
       - 'supabase/functions/**'
