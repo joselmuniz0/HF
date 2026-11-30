@@ -41,6 +41,7 @@ cp supabase/migrations/20261119140000_coach_invitations.sql .hf-central/supabase
 cp supabase/migrations/20261119154000_coach_invitation_role_guard.sql .hf-central/supabase/migrations/20261119154000_coach_invitation_role_guard.sql
 cp supabase/migrations/20261119220000_hf_coach_rbac_consolidated.sql .hf-central/supabase/migrations/20261119220000_hf_coach_rbac_consolidated.sql
 cp supabase/migrations/20261119234500_hf_video_analysis_media_link.sql .hf-central/supabase/migrations/20261119234500_hf_video_analysis_media_link.sql
+cp supabase/migrations/20261130190000_video_analysis_coach_feedback_athlete_comments.sql .hf-central/supabase/migrations/20261130190000_video_analysis_coach_feedback_athlete_comments.sql
 
 mkdir -p .hf-central/supabase/functions/invite-coach
 cp supabase/functions/invite-coach/index.ts .hf-central/supabase/functions/invite-coach/index.ts
