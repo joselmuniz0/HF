@@ -89,13 +89,16 @@ window.addEventListener('resize',keepVisible,{passive:true});
 })();
 </script>`;
 html=html.replace('</body>',js+'\n</body>');
-// Remove visible escaped newline artifacts between HTML tags, without touching JS strings.
-html=html.replace(/>\\\\n</g, '>\\n<');
-// Move the account shortcut out of its fixed overlay and into the page flow under the title.
-const accountButton = html.match(/<button id="hfCentralOpen"[^>]*>[\\s\\S]*?<\\/button>/);
-if (accountButton) {
-  html = html.replace(accountButton[0], '');
-  html = html.replace(/(<main>[\\s\\S]*?<h1>[\\s\\S]*?<\\/h1>)/, '$1\\n' + accountButton[0]);
+// Remove the literal escaped newline inserted between style blocks in previous APKs.
+html=html.replace(/\\\\n(?=<style)/g, '\\n');
+// Move the account shortcut from the fixed overlay to normal flow below the title.
+const accountStart = html.indexOf('<button id="hfCentralOpen"');
+if (accountStart >= 0) {
+  const accountEnd = html.indexOf('</button>', accountStart) + '</button>'.length;
+  const accountMarkup = html.slice(accountStart, accountEnd);
+  html = html.slice(0, accountStart) + html.slice(accountEnd);
+  const titleEnd = html.indexOf('</h1>', html.indexOf('<main>')) + '</h1>'.length;
+  if (titleEnd > '</h1>'.length) html = html.slice(0, titleEnd) + '\\n' + accountMarkup + html.slice(titleEnd);
 }
 fs.writeFileSync(file,html,'utf8');
 console.log('HF mobile redesign operational: responsive layout, safe-area navigation, accessible controls, card hierarchy and overflow guards.');
