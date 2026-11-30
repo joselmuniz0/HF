@@ -70,7 +70,7 @@ video{width:100%;border-radius:14px;background:#0e1720}
  nav[aria-label="Secciones"],#tabs,[role="tablist"],.tabs{position:sticky;top:0;z-index:50;background:var(--hf-bg);padding:8px 0}
 }
 </style>`;
-html=html.replace('</head>',css+'\\n</head>');
+html=html.replace('</head>',css+'\n</head>');
 const js=`<script id="HF_MOBILE_REDESIGN_NAV_V1">
 (()=>{const nav=document.querySelector('nav[aria-label="Secciones"],#tabs,[role="tablist"],.tabs');if(!nav)return;
 const active=()=>nav.querySelector('.p,.active,[aria-selected="true"]');
@@ -79,6 +79,6 @@ nav.addEventListener('click',()=>setTimeout(keepVisible,40));
 window.addEventListener('resize',keepVisible,{passive:true});
 })();
 </script>`;
-html=html.replace('</body>',js+'\\n</body>');
+html=html.replace('</body>',js+'\n</body>');
 fs.writeFileSync(file,html,'utf8');
 console.log('HF mobile redesign operational: responsive layout, safe-area navigation, accessible controls, card hierarchy and overflow guards.');
