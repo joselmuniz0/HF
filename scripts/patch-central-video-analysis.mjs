@@ -58,19 +58,7 @@ if(!app.includes("async function runCoachVideoAnalysis(event)")) {
     "$('evaluations').addEventListener('click', function(event){ const button = event.target.closest('[data-open-evaluation-video]'); if (button) showEvaluationVideo(button); });\n"+
     "$('athleteEvaluations').addEventListener('click', function(event){ const button = event.target.closest('[data-open-athlete-evaluation-video]'); if (button) showEvaluationVideo(button); });\n"+
     "$('athletes').addEventListener('click', function(event){ const button = event.target.closest('[data-view-athlete-evaluations]'); if (!button) return; $('athleteFilter').value = button.dataset.viewAthleteEvaluations; renderEvaluations(); $('evaluations').scrollIntoView({behavior:'smooth',block:'start'}); });
-$('evaluations').addEventListener('click', async function(event){
- const save=event.target.closest('[data-save-correction-exercises]'); if(!save)return;
- const card=save.closest('.evaluation'),field=card&&card.querySelector('[data-coach-correction-exercises]'),status=card&&card.querySelector('[data-correction-status]');if(!field)return;
- const exercises=field.value.split(String.fromCharCode(10)).map(x=>x.trim()).filter(Boolean);save.disabled=true;
- try{const r=await getClient().from('evaluations').update({coach_correction_exercises:exercises}).eq('id',save.dataset.saveCorrectionExercises);if(r.error)throw r.error;if(status){status.textContent='Ejercicios guardados';status.className='status success';}await loadData();}
- catch(e){if(status){status.textContent='Error: '+(e.message||e);status.className='status error';}}finally{save.disabled=false;}
-});
-$('athleteEvaluations').addEventListener('click', async function(event){
- const send=event.target.closest('[data-submit-athlete-comment]');if(!send)return;
- const section=send.closest('.athlete-evaluation-comment'),field=section&&section.querySelector('[data-athlete-evaluation-comment]'),status=section&&section.querySelector('[data-athlete-comment-status]');if(!field)return;send.disabled=true;
- try{const r=await getClient().from('evaluations').update({athlete_comment:field.value.trim()}).eq('id',send.dataset.submitAthleteComment);if(r.error)throw r.error;if(status){status.textContent='Comentario enviado';status.className='status success';}}
- catch(e){if(status){status.textContent='Error: '+(e.message||e);status.className='status error';}}finally{send.disabled=false;}
-});","eventos de videoanálisis");
+    ","eventos de videoanálisis");
   fs.writeFileSync(appPath,app,"utf8");
 }
 let html=fs.readFileSync(htmlPath,"utf8");
