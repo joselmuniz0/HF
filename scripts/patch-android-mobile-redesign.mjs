@@ -66,6 +66,15 @@ video{width:100%;border-radius:14px;background:#0e1720}
  input,select,textarea{font-size:16px!important}
  .pane h2{margin-top:2px!important}
 }
+/* Screenshot fixes: account shortcut in flow; nav horizontal, not stacked. */
+#hfCentralOpen{position:static!important;display:block!important;z-index:auto!important;top:auto!important;right:auto!important;margin:8px 0 12px!important;width:100%!important;max-width:420px!important;box-shadow:none!important}
+nav[aria-label="Secciones"].row{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important}
+nav[aria-label="Secciones"].row button{flex:0 0 auto!important;width:auto!important}
+@media(max-width:680px){
+ nav[aria-label="Secciones"].row{flex-direction:row!important;flex-wrap:nowrap!important;justify-content:flex-start!important}
+ nav[aria-label="Secciones"].row button{flex:0 0 auto!important}
+ #hfCentralOpen{margin:6px 0 10px!important}
+}
 @media(min-width:681px){
  nav[aria-label="Secciones"],#tabs,[role="tablist"],.tabs{position:sticky;top:0;z-index:50;background:var(--hf-bg);padding:8px 0}
 }
@@ -80,5 +89,13 @@ window.addEventListener('resize',keepVisible,{passive:true});
 })();
 </script>`;
 html=html.replace('</body>',js+'\n</body>');
+// Remove visible escaped newline artifacts between HTML tags, without touching JS strings.
+html=html.replace(/>\\\\n</g, '>\\n<');
+// Move the account shortcut out of its fixed overlay and into the page flow under the title.
+const accountButton = html.match(/<button id="hfCentralOpen"[^>]*>[\\s\\S]*?<\\/button>/);
+if (accountButton) {
+  html = html.replace(accountButton[0], '');
+  html = html.replace(/(<main>[\\s\\S]*?<h1>[\\s\\S]*?<\\/h1>)/, '$1\\n' + accountButton[0]);
+}
 fs.writeFileSync(file,html,'utf8');
 console.log('HF mobile redesign operational: responsive layout, safe-area navigation, accessible controls, card hierarchy and overflow guards.');
