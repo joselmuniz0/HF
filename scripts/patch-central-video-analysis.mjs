@@ -34,6 +34,8 @@ if(!app.includes("async function runCoachVideoAnalysis(event)")) {
     "    const metrics = e.metrics || {};","vínculo de video en la evaluación del coach");
   const findingMarker="$"+"{findingHtml}<label>Devolución validada por el coach</label>";
   app=replaceOnce(app,findingMarker,"$"+"{videoHtml}"+findingMarker,"visualización del video en la ficha del coach");
+  app=replaceOnce(app,"      esc(e.coach_feedback || \"El coach todavía no publicó una devolución.\") + '</p>'",
+    "      esc(e.coach_feedback || \"El coach todavía no publicó una devolución.\") + '</p>' + videoHtml","enlace del video en la evaluación del atleta");
   app=replaceOnce(app,"    const intervention = d.interventions.find(function(i){ return i.evaluation_id === e.id; });",
     "    const intervention = d.interventions.find(function(i){ return i.evaluation_id === e.id; });\n"+
     "    const mediaAsset = d.mediaAssets.find(function(a){ return a.id === e.media_asset_id; }) || d.mediaAssets.filter(function(a){ return a.athlete_id === e.athlete_id && a.file_name === e.video_name && isVideoMediaAsset(a); }).sort(function(a,b){ return new Date(b.created_at)-new Date(a.created_at); })[0];\n"+
