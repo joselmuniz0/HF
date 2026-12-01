@@ -24,6 +24,7 @@ on:
       - 'scripts/patch-android-central-cache.mjs'
       - 'scripts/patch-android-ui-argentina-theme.mjs'
       - 'scripts/patch-android-real-dashboard.mjs'
+      - 'scripts/test-android-dashboard-observer.mjs'
       - 'scripts/patch-android-mobile-redesign.mjs'
       - 'android/signing/**'
       - 'scripts/build-central-config.mjs'
@@ -58,6 +59,8 @@ jobs:
         run: node scripts/patch-android-mobile-redesign.mjs app-source/src/index.html
       - name: Verify mobile redesign injection
         run: grep -q 'HF_MOBILE_REDESIGN_OPERATIONAL_V1' app-source/src/index.html
+      - name: Regression test dashboard observer and shortcuts
+        run: node scripts/test-android-dashboard-observer.mjs app-source/src/index.html
       - name: Apply dedicated Jerk video analysis
         run: node scripts/patch-android-jerk-analysis.mjs app-source/src/index.html
       - name: Validate inline JavaScript and exact lift selector
