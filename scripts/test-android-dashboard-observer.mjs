@@ -43,7 +43,7 @@ const document={
  addEventListener(name,fn){listeners[name]=fn}
 };
 class MockMutationObserver{
- constructor(callback){this.callback=callback;mutationObserver=this}
+ constructor(callback){this.callback=(mutations)=>{callbackCalls++;callback(mutations)};mutationObserver=this}
  observe(target,options){this.target=target;this.options=options}
 }
 const localStorage={getItem(key){return JSON.stringify(data[key.replace(/^hf_/,'')]||[])}};
