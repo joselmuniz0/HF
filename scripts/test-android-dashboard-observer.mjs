@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const htmlPath=process.argv[2]||'app-source/src/index.html';
 const html=fs.readFileSync(htmlPath,'utf8');
 assert.ok(html.includes('HF_HOME_DASHBOARD_NATIVE_V1'),'dashboard marker missing');
-const match=html.match(/<script id="HF_HOME_DASHBOARD_JS_V1">([\\s\\S]*?)<\\/script>/);
+const match=html.match(/<script id="HF_HOME_DASHBOARD_JS_V1">([\s\S]*?)<\/script>/);
 assert.ok(match,'dashboard script not injected');
 
 let mutationObserver;
