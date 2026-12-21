@@ -1,0 +1,60 @@
+.hfi{width:22px;height:22px;flex:none;display:block}
+.hfMark{display:inline-grid;place-items:center;width:35px;height:35px;border-radius:11px;background:#1262de;color:white}
+.hfMark svg{width:26px;height:26px;transform:rotate(-28deg)}
+body.phone{--hf-navy:#102443;--ink:#102443;background:#f3f6fb!important;color:var(--ink);font-family:system-ui,sans-serif!important;padding:0!important}
+body.phone>main{max-width:700px!important;padding:14px clamp(14px,4vw,24px) calc(94px + env(safe-area-inset-bottom))!important}
+body.phone>main h1{display:flex;align-items:center;gap:9px;font-size:21px!important;letter-spacing:-.9px;margin:0 0 18px!important}
+.phone h1 em{font-style:normal;color:#1163d6}
+.phone h1 small{margin-left:auto;text-transform:capitalize;letter-spacing:0;font-size:11px;color:#526680;font-weight:600}
+body.phone>main nav.row[aria-label="Secciones"]{display:flex!important;justify-content:space-evenly!important;position:fixed!important;inset:auto 0 0!important;width:100%!important;max-width:none!important;background:white!important;padding:6px 5px calc(7px + env(safe-area-inset-bottom))!important;box-shadow:0 -3px 20px #0f26410a!important;border-top:1px solid #dae4ef!important;gap:0!important;margin:0!important;z-index:1100!important}
+body.phone>main nav.row[aria-label="Secciones"] button:is(.tab,.tabMore){display:flex!important;flex-flow:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:19.8%!important;max-width:104px!important;flex:1 1 auto!important;min-width:0!important;min-height:56px!important;border:0!important;border-radius:14px!important;background:white!important;color:#52637a!important;font-weight:600!important;padding:4px 0!important;font-size:clamp(10px,2.75vw,12px)!important;box-shadow:none!important}
+body.phone>main nav.row[aria-label="Secciones"] button.p:is(.tab,.tabMore){background:#e9f2ff!important;color:#075bce!important}
+.phone #inicio .hf-home-hero{isolation:isolate;position:relative;overflow:hidden;padding:20px!important;border-radius:22px!important;background:linear-gradient(115deg,#081d38 22%,#123466 75%,#1655a7)!important;box-shadow:0 6px 16px #163b701a!important;margin:0 0 12px!important}
+.phone #inicio .hf-home-hero:after{display:none}
+.phone .plates{position:absolute;right:-10%;top:50%;width:59%;max-width:290px;transform:translateY(-50%);z-index:-1;filter:drop-shadow(0 14px 12px #00102477)}
+.phone #inicio .hf-home-kicker{color:#a2d7ff;letter-spacing:1.5px;font-size:10px;font-weight:750}
+.phone #inicio .hf-home-hero h2{font-size:clamp(21px,6.4vw,30px)!important;letter-spacing:-.9px!important;line-height:1.08!important;margin:8px 0 18px!important;color:white!important}
+.phone #inicio button.hf-home-primary{display:flex!important;align-items:center;justify-content:center;gap:8px;background:#ffd05c!important;color:#102443!important;width:fit-content!important;min-height:44px!important;padding:9px 14px!important;font-size:14px!important}
+.phone .twoActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.phone #inicio .twoActions button:is(#hfCentralOpen,.hf-home-secondary){background:white!important;color:#102443!important;border:1px solid #dbe5f0!important;border-radius:16px!important;display:flex!important;align-items:center;justify-content:center;gap:6px!important;min-height:60px!important;box-shadow:0 2px 4px #10244305!important;padding:8px 4px!important;font-size:clamp(11px,3.36vw,15px)!important;letter-spacing:-.25px!important;margin:0!important}
+.phone .twoActions svg,.phone .hf-home-stats svg,.phone .hf-home-tool svg:first-child{color:#1163da;width:20px}
+.phone #inicio .hf-home-stats{margin:16px 0!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:0!important;border:0!important;background:transparent!important}
+.phone #inicio .hf-home-stats article{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:1px 7px;background:none!important;padding:4px!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+.phone #inicio .hf-home-stats article+article{border-left:1px solid #d4deed!important}
+.phone #inicio .hf-home-stats article span{grid-area:2/1/3/3;text-align:center;text-transform:none!important;color:#50627e!important;font-size:12px!important;font-weight:550!important}
+.phone #inicio .hf-home-stats article strong{margin:0!important;font-size:22px!important}
+.phone #inicio .hf-home-stats small,.phone #inicio button.shortcutDuplicate{display:none!important}
+.phone #inicio .hf-home-section-head{margin:19px 0 10px!important}
+.phone #inicio .hf-home-section-head h3{font-size:17px!important;letter-spacing:-.45px}
+.phone .hf-home-recent{border:1px solid #dbe5f0!important;box-shadow:none!important;color:#304763;font-size:14px;line-height:1.5}
+.phone .hf-home-empty{color:#50627e;font-size:13px}
+.phone #inicio .hf-home-tools{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+.phone #inicio button.hf-home-tool:not(.shortcutDuplicate){display:flex!important;align-items:center!important;gap:6px!important;font-size:clamp(11px,3vw,14px)!important;min-height:55px!important;background:#fff!important;color:#142942!important;border:1px solid #dbe5f0!important;padding:10px!important;box-shadow:none!important}
+.phone #inicio .hf-home-tool strong{font-size:inherit!important;color:inherit!important}
+.phone .hf-home-tool svg:last-child{margin-left:auto;width:15px;color:#657690}
+.phone #hfMore{border:0;border-radius:22px;color:#102443;padding:18px;width:min(88vw,360px);box-shadow:0 16px 70px #00152d40}
+.phone #hfMore::backdrop{background:#06172c88}
+.phone #hfMore header,.phone #hfMore .tab{display:flex!important;align-items:center;gap:12px;width:100%!important;color:#112746!important;background:white!important;padding:12px!important;border:0!important;border-bottom:1px solid #dfebf7!important;border-radius:0!important;justify-content:flex-start!important;min-height:52px!important}
+.phone #hfMore header{justify-content:space-between!important;padding:0 0 10px!important}
+.phone #hfMore header button{width:44px!important;height:44px!important;display:grid;place-items:center;padding:0!important}
+.phone #hfMore .tab svg{color:#1262de}
+.phone .pane>.card{border:1px solid #dfe6f0!important;border-radius:18px!important;box-shadow:0 3px 8px #132e5006!important;padding:16px!important}
+.phone .pane input:not([type=checkbox]),.phone .pane select,.phone .pane textarea{color:#152f4e!important;border:1px solid #cfdbe9!important;border-radius:11px!important;min-height:46px;background:white!important;max-width:100%}
+.phone #analisis .row:first-of-type{display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px!important}
+.phone #analisis label{font-size:13px;font-weight:650;margin:6px 0 0}
+.phone #analisis #f{border:1.5px dashed #8fb4ed!important;background:#f3f8ff!important;font-size:13px!important}
+.phone #f::file-selector-button{background:#e0edff;border:none;color:#10478b;font-weight:bold;padding:10px;border-radius:8px}
+.phone #analisis #go{display:flex!important;align-items:center;justify-content:center;gap:9px;background:#105fda!important;color:white!important;min-height:48px;margin:6px 0}
+.phone #analisis #go:disabled{opacity:.57!important}
+.phone .localNotice{font-size:12px;color:#576a82}
+.phone #analisis .mut{line-height:1.45!important;font-size:14px!important}
+.phone .pane [hidden]{display:none!important}
+.phone button:focus-visible{outline:3px solid #f9bd38!important;outline-offset:1px}
+.phone #inicio #hfAppearanceTrigger.hf-home-tool{color:#142942!important;background:white!important;position:static!important;margin:0!important;width:100%!important;border-radius:15px!important;white-space:normal!important}
+.phone #inicio .hf-home-stats{box-shadow:none!important}
+.phone #inicio .hf-home-section-head{padding:0!important}
+.phone #inicio .hf-home-recent{margin-top:0!important}
+.phone .hf-home-tool strong{min-width:0;overflow-wrap:anywhere}
+.phone .pane:not(#inicio){padding:0!important}
+.phone #analisis .card:first-child{margin-top:0!important}
+@media(max-width:349px){.phone .hf-home-tool svg:last-child{display:none}.phone #inicio button.hf-home-primary{font-size:13px!important;padding:9px 10px!important}.phone #inicio .hf-home-hero h2{font-size:20px!important}}

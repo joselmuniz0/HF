@@ -145,3 +145,6 @@ cloud=cloud.replace('if (consent.profiles) await refreshCloudAthletes();',`
 fs.writeFileSync(htmlPath, html, 'utf8');
 fs.writeFileSync(cloudPath, cloud, 'utf8');
 console.log('HF Android: perfiles de atletas incorporan consulta de planificaciones publicadas por el coach.');
+const ui=f=>fs.readFileSync('scripts/ui/'+f,'utf8');
+html=html.replace('</body>',()=>'<style>'+ui('phone.css')+'</style><script>'+ui('brand.js')+'\n'+ui('phone.js')+'</script></body>');
+fs.writeFileSync(htmlPath,html);
