@@ -63,4 +63,12 @@ html,body,.shell,#athleteDashboard{min-width:0;max-width:100%}
 change("['Cambio de tronco', metrics.torso_change_deg",`['Codo (2D)', metrics.elbow_angle_deg, '°'], ['Dip',metrics.dip_knee_deg,'°'],
       ['Dip a drive',metrics.dip_to_drive_seconds,' s'], ['Drive a recepción',metrics.drive_to_receive_seconds,' s'],
       ['Cambio de tronco', metrics.torso_change_deg`);
+change("setConfigInputs();",`setConfigInputs();
+if(window.HF_CENTRAL_CONFIG?.supabaseUrl && window.HF_CENTRAL_CONFIG?.supabasePublishableKey){
+  for(const field of ['supabaseUrl','supabaseKey']){
+    const input=$(field);
+    input.readOnly=true;
+    input.closest('label').hidden=true;
+  }
+}`);
 fs.writeFileSync(dir+'app.js',app);
