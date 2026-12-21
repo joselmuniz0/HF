@@ -21,6 +21,12 @@ jobs:
         run: |
           cp "$(find pilot -name app-debug.apk -print -quit)" hf.apk
           echo "e150e8a65dfa250186733f150496ba07962ee001431c94fa9408cc05f6693a37  hf.apk" | sha256sum --check
+      - uses: actions/download-artifact@v4
+        with:
+          name: HF-Coach-debug-apk
+          run-id: 50805698048
+          github-token: ${{ github.token }}
+          path: update
       - name: Define device checks
         run: |
           cat > test-apk.sh <<'CHECKS'
@@ -30,6 +36,10 @@ jobs:
           adb shell wm density 480
           adb shell input keyevent 82
           adb install -r hf.apk
+          apk="$(find update -name app-debug.apk -print -quit)"
+          unzip -p "$apk" assets/public/build-info.json | grep c3651bd0e565c0af54812b22159ccc1878f62c36
+          sha256sum "$apk" > evidence/digest.txt
+          adb install -r "$apk"
           adb shell am start -W -n com.hfcoach.app/.MainActivity
           sleep 10
           capture(){
@@ -41,9 +51,20 @@ jobs:
           adb shell input tap 530 665
           sleep 2
           capture analysis
-          adb shell input tap 400 1930
+          adb shell input tap 500 1090
+          sleep 2
+          capture selector
+          adb shell input keyevent 4
+          sleep 1
+          adb shell input tap 400 1960
           sleep 2
           capture athletes
+          adb shell input tap 120 1960
+          sleep 2
+          capture home
+          adb shell input tap 510 1065
+          sleep 8
+          capture central
           adb shell pidof com.hfcoach.app
           adb logcat -d -b crash > evidence/crashes.txt
           adb logcat -d -s Capacitor/Console:E AndroidRuntime:E > evidence/errors.txt
@@ -64,6 +85,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Android-209-smoke
+          name: Android-210-smoke
           path: evidence/
           retention-days: 7
