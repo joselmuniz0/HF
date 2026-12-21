@@ -14,17 +14,17 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: HF-Coach-debug-apk
-          run-id: 50802325869
+          run-id: 50805698048
           github-token: ${{ github.token }}
           path: pilot
       - name: Validate exact installer
         run: |
           cp "$(find pilot -name app-debug.apk -print -quit)" hf.apk
-          echo "e150e8a65dfa250186733f150496ba07962ee001431c94fa9408cc05f6693a37  hf.apk" | sha256sum --check
+          echo "b44913b95ff8b4952a2ce70b363f1e791c172c6d0e91d806fea06e34caf4db3c  hf.apk" | sha256sum --check
       - uses: actions/download-artifact@v4
         with:
           name: HF-Coach-debug-apk
-          run-id: 50805698048
+          run-id: 50814442320
           github-token: ${{ github.token }}
           path: update
       - name: Define device checks
@@ -37,7 +37,7 @@ jobs:
           adb shell input keyevent 82
           adb install -r hf.apk
           apk="$(find update -name app-debug.apk -print -quit)"
-          unzip -p "$apk" assets/public/build-info.json | grep c3651bd0e565c0af54812b22159ccc1878f62c36
+          unzip -p "$apk" assets/public/build-info.json | grep 3df1027399420baa47feb657dcb6ad4d1f6cde34
           sha256sum "$apk" > evidence/digest.txt
           adb install -r "$apk"
           adb shell am start -W -n com.hfcoach.app/.MainActivity
@@ -48,21 +48,21 @@ jobs:
             adb pull /sdcard/ui.xml "evidence/$1.xml" || true
           }
           capture panel
-          adb shell input tap 530 665
+          adb shell input tap 330 730
           sleep 2
           capture analysis
-          adb shell input tap 500 1090
+          adb shell input tap 500 1220
           sleep 2
           capture selector
           adb shell input keyevent 4
           sleep 1
-          adb shell input tap 400 1960
+          adb shell input tap 325 2070
           sleep 2
           capture athletes
-          adb shell input tap 120 1960
+          adb shell input tap 100 2070
           sleep 2
           capture home
-          adb shell input tap 510 1065
+          adb shell input tap 295 980
           sleep 8
           capture central
           adb shell pidof com.hfcoach.app
@@ -85,6 +85,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Android-210-smoke
+          name: Android-211-smoke
           path: evidence/
           retention-days: 7
