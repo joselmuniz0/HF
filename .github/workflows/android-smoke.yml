@@ -32,6 +32,7 @@ jobs:
           cat > test-apk.sh <<'CHECKS'
           set -eu
           mkdir -p evidence
+          adb logcat -c
           adb shell wm size 1080x2250
           adb shell wm density 480
           adb shell input keyevent 82
@@ -43,7 +44,7 @@ jobs:
           adb shell am start -W -n com.hfcoach.app/.MainActivity
           sleep 10
           capture(){
-            adb exec-out screencap -p > "evidence/$1.png"
+            adb exec-out screencap -p > "evidence/$1.png" || (adb wait-for-device && adb exec-out screencap -p > "evidence/$1.png")
             adb shell uiautomator dump /sdcard/ui.xml >/dev/null || true
             adb pull /sdcard/ui.xml "evidence/$1.xml" || true
           }
@@ -51,7 +52,7 @@ jobs:
           adb shell input tap 330 730
           sleep 2
           capture analysis
-          adb shell input tap 500 1220
+          adb shell input tap 500 1090
           sleep 2
           capture selector
           adb shell input keyevent 4
@@ -62,7 +63,7 @@ jobs:
           adb shell input tap 100 2070
           sleep 2
           capture home
-          adb shell input tap 295 980
+          adb shell input tap 295 920
           sleep 8
           capture central
           adb shell pidof com.hfcoach.app
