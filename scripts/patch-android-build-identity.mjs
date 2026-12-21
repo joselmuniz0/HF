@@ -15,3 +15,10 @@ if (!html.includes(marker)) {
 if (!html.includes("HF_BUILD_IDENTITY") || !html.includes("commit " + sha)) throw new Error("No quedó insertada la identificación de build.");
 fs.writeFileSync(file, html, "utf8");
 console.log(`Build identity inserted: ${version}, run ${run}, commit ${sha}`);
+
+// API 35 draws behind both system bars. Let Capacitor inset the entire WebView,
+// including fixed tabs, the Central iframe and dialogs, using native insets.
+const configPath = 'app-source/capacitor.config.json';
+const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+config.android = {...config.android, adjustMarginsForEdgeToEdge: 'auto'};
+fs.writeFileSync(configPath, JSON.stringify(config, null, 2) + '\n');
