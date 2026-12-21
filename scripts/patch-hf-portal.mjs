@@ -33,7 +33,6 @@ change(`return '<div class="timeline-row"><b>' + esc(e.lift)`,`return '<div clas
 change('#athleteEvaluations [data-open-athlete-evaluation-video]','#athleteEvaluations [data-hf-eval]');
 change("const card=button.closest('.evaluation,article')||button.parentElement,id=button.dataset.openAthleteEvaluationVideo","const card=button,id=button.dataset.hfEval");
 html=html.replace('value="active">Activo</option>','value="active">Publicar al guardar</option>').replace('Primera sesión<input','Sesión<input').replace('Ejercicio inicial<input','Ejercicio<input').replace('placeholder="5x3"','placeholder="3"').replace('<label>Sesión<input id="planSessionTitle"','<p class="wide">El día 1 corresponde al inicio del plan. Usá la misma semana, día y título para agrupar ejercicios.</p><label>Sesión<input id="planSessionTitle"');
-fs.writeFileSync(dir+'app.js',app);
 fs.writeFileSync(dir+'index.html',html);
 fs.appendFileSync(dir+'styles.css',`
 #hfPrefs{margin:12px 0;padding:12px;background:white;border:1px solid #d6e2ec;border-radius:12px}
@@ -61,3 +60,7 @@ html,body,.shell,#athleteDashboard{min-width:0;max-width:100%}
 #athleteDashboard input,#athleteDashboard select,#athleteDashboard textarea,.session-label,.panel,.stack-form,.form-grid-two>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
 #athleteDashboard .form-grid-two{grid-template-columns:minmax(0,1fr)}
 }`);
+change("['Cambio de tronco', metrics.torso_change_deg",`['Codo (2D)', metrics.elbow_angle_deg, '°'], ['Dip',metrics.dip_knee_deg,'°'],
+      ['Dip a drive',metrics.dip_to_drive_seconds,' s'], ['Drive a recepción',metrics.drive_to_receive_seconds,' s'],
+      ['Cambio de tronco', metrics.torso_change_deg`);
+fs.writeFileSync(dir+'app.js',app);

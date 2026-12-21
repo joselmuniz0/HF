@@ -61,7 +61,7 @@ async function hfCoachVideoFile() {
 function hfCoachVideoResultHtml(result) {
   const labels=result.metrics.jerk_mode?[
     ["Dip de rodilla",result.metrics.dip_knee_deg,"°"],["Dip → Drive",result.metrics.dip_to_drive_seconds," s"],
-    ["Drive → Recepción",result.metrics.drive_to_receive_seconds," s"],["Lockout ratio",result.metrics.lockout_gap_ratio,""],
+    ["Drive → Recepción",result.metrics.drive_to_receive_seconds," s"],["Ángulo del codo (2D)",result.metrics.elbow_angle_deg,"°"],
     ["Tipo de recepción",result.metrics.jerk_variant_label,""],["Recuperación de pies",result.metrics.recovery_foot_gap_px," px"]
   ]:[
     ["Cambio de tronco",result.metrics.torso_change_deg,"°"],["Extensión de rodilla",result.metrics.knee_extension_deg,"°"],
@@ -149,15 +149,14 @@ async function runCoachVideoAnalysis(event) {
       const wristShoulderGap=Math.hypot(point(validFrames[lock],15).x-point(validFrames[lock],11).x,point(validFrames[lock],15).y-point(validFrames[lock],11).y);
       const shoulderScale=Math.hypot(point(validFrames[lock],11).x-point(validFrames[lock],23).x,point(validFrames[lock],11).y-point(validFrames[lock],23).y)||1;
       const lockoutRatio=wristShoulderGap/shoulderScale;
-      const feetGap=Math.abs(validFrames[recover].p[27+side].x-validFrames[recover].p[28+side].x)*width;
-      const splitGap=Math.abs(validFrames[receive].p[27+side].x-validFrames[receive].p[28+side].x);
-      const baseGap=Math.abs(validFrames[dip].p[27+side].x-validFrames[dip].p[28+side].x)||1;
+      const elbow=hfVideoAngle(point(validFrames[lock],11),point(validFrames[lock],13),point(validFrames[lock],15));
+      const feetGap=Math.abs(validFrames[recover].p[27].x-validFrames[recover].p[28].x)*width;
+      const splitGap=Math.abs(validFrames[receive].p[27].x-validFrames[receive].p[28].x);
+      const baseGap=Math.abs(validFrames[dip].p[27].x-validFrames[dip].p[28].x)||1;
       const isSplit=lift==="Split Jerk"||(lift==="Clean & Jerk"&&splitGap/baseGap>1.35);
       const variantLabel=isSplit?"Split Jerk / tijera":"Push Jerk / paralela";
       if(dipDrive>.45)findings.push({e:"Dip/drive prolongado",m:dipDrive.toFixed(2)+" s desde el dip hasta el drive estimado",c:["Dip excesivamente profundo","Pérdida de tensión o sincronización"],x:["Push Press","Jerk Dip Squat","Tall Jerk"]});
       if(driveReceive>.45)findings.push({e:"Desplazamiento bajo la barra lento",m:driveReceive.toFixed(2)+" s desde el drive hasta la recepción estimada",c:["Falta de decisión en el desplazamiento","Drive vertical insuficiente"],x:["Jerk Balance","Tall Jerk","Jerk from Blocks"]});
-      if(lockoutRatio>.30)findings.push({e:"Lockout posiblemente incompleto",m:"Ratio muñeca-hombro: "+lockoutRatio.toFixed(2),c:["Empuje final insuficiente","Movilidad o estabilidad overhead"],x:["Push Jerk","Jerk Recovery","Overhead Hold"]});
-      if(isSplit&&feetGap>0)findings.push({e:"Recuperación de pies a revisar",m:"La posición estimada al final difiere de la recepción; confirmar visualmente.",c:["Secuencia de recuperación desordenada","Base de recepción demasiado amplia"],x:["Split Jerk Recovery","Jerk Recovery"]});
       status.textContent="Generando fotogramas de las fases del Jerk…";
       const jerkPhases=[["Rack inicial",start],["Dip",dip],["Drive",drive],["Recepción",receive],["Lockout",lock],["Recuperación",recover]],jerkImages=[];
       for(const phase of jerkPhases){
@@ -167,7 +166,7 @@ async function runCoachVideoAnalysis(event) {
         [[11,13,15],[11,23,25,27,31]].forEach(chain=>chain.forEach((i,j)=>{const p=frame.p[i+side];if(j)ctx.lineTo(p.x*canvas.width,p.y*canvas.height);else ctx.moveTo(p.x*canvas.width,p.y*canvas.height);ctx.stroke();}));
         jerkImages.push({title:phase[0],url:canvas.toDataURL("image/jpeg",.8)});
       }
-      const jerkMetrics={jerk_mode:true,jerk_variant:isSplit?"split":"push",jerk_variant_label:variantLabel,
+      const jerkMetrics={jerk_mode:true,elbow_angle_deg:Number(elbow.toFixed(1)),jerk_variant:isSplit?"split":"push",jerk_variant_label:variantLabel,
         dip_knee_deg:Number(knee[dip].toFixed(1)),dip_to_drive_seconds:Number(dipDrive.toFixed(3)),
         drive_to_receive_seconds:Number(driveReceive.toFixed(3)),lockout_gap_ratio:Number(lockoutRatio.toFixed(3)),
         recovery_foot_gap_px:Number(feetGap.toFixed(1))};
