@@ -1,0 +1,53 @@
+<style>
+#hfAthletePlanDialog header h2{color:white!important}
+#hfAthletePlanDialog .weekHead small{color:#bce4ff!important}
+#hfAthletePlanContent article{padding:0!important}
+#hfAthletePlanStatus:empty{display:none}
+#hfAthletePlanDialog header{background:#122e47!important}
+#hfBuildIdentity[data-marker]{position:static!important;background:transparent!important;color:#405569!important;opacity:1!important;margin:16px auto 0;max-width:100%;text-align:center}
+#inicio .hf-home-tool small,#inicio .hf-home-tool i{color:#c7dfef!important}
+#inicio .hf-home-stats article{min-width:0;padding:10px 6px!important}
+#inicio .hf-home-stats article span{font-size:clamp(8px,2.45vw,11px)!important;letter-spacing:0!important}
+#inicio .hf-home-primary,#inicio #hfCentralOpen{background:#bde5ff!important;color:#102d46!important;border:0!important}
+#inicio #hfCentralOpen{min-height:48px;margin:0 0 14px!important}
+#hfCentralModal.open{display:flex!important;flex-direction:column;padding-top:env(safe-area-inset-top);background:#122e47}
+#hfCentralModal.open header{position:static!important;min-height:52px;height:auto;flex:none}
+#hfCentralModal.open header button{width:auto!important;white-space:nowrap}
+#hfCentralModal.open iframe{flex:1;min-height:0}
+#hfAthletePlanDialog header button{width:auto!important}
+#hfAthletePlanDialog header{top:0!important}
+#hfAthletePlanContent .hf-week summary{white-space:normal}
+@media(max-width:760px){
+body>main{padding-bottom:calc(122px + env(safe-area-inset-bottom))!important}
+body>main nav.row[aria-label="Secciones"]{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px!important;padding:6px 5px calc(6px + env(safe-area-inset-bottom))!important;max-width:100vw!important;margin:0!important}
+body>main nav.row[aria-label="Secciones"] button.tab{font-size:clamp(10px,2.8vw,12px)!important;letter-spacing:0!important;padding:3px!important;min-width:0!important;min-height:42px!important;border-radius:9px!important;white-space:normal!important;color:#193c58!important;background:#edf4fa!important;border:0!important}
+body>main nav.row[aria-label="Secciones"] button.tab.p{background:#143653!important;color:white!important}
+}
+</style>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const open=$('hfCentralOpen');
+ open.textContent='Mi planificación · HF Central';
+ $('inicio').querySelector('.hf-home-hero').after(open);
+ $('hfCentralClose').textContent='Volver';
+ document.querySelector('main h1').textContent='HF Coach';
+ document.querySelector('[data-tab="analisis"]').textContent='Análisis';
+ document.querySelector('[data-tab="intercambio"]').textContent='Sincronizar';
+ document.addEventListener('DOMContentLoaded',()=>{
+   const badge=$('hfBuildIdentity');if(badge)$('inicio').append(badge);
+ });
+ const change=window.showTab;
+ window.showTab=id=>{change(id);window.scrollTo(0,0)};
+ window.addEventListener('message',async e=>{
+   if(e.origin!=='https://hf-coach-central.vercel.app'||e.source!==$('hfCentralIframe').contentWindow||!$('hfCentralModal').classList.contains('open'))return;
+   const {hfPdf,file,name}=e.data||{};
+   if(!hfPdf||typeof file!=='string'||file.length>8000000||!file.startsWith('%PDF-1.4')||!/^HF-\d{4}-\d\d-\d\d-S\d+\.pdf$/.test(name))return;
+   let error='';
+   try{if(!window.HFNative?.isNative)throw Error('Abrí HF Central directamente en el navegador.');
+       await window.HFNative.exportText(name,btoa(file))}
+   catch(err){error=err.message||'No se pudo compartir el PDF.'}
+   e.source.postMessage({hfAck:hfPdf,error},e.origin);
+ });
+})();
+</script>

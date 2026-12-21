@@ -62,7 +62,7 @@ data.sessions.push({date:'2026-12-01',ath:'a1',type:'Clean & Jerk',load:90});
 mutationObserver.callback([{target:main}]);
 await new Promise(resolve=>setTimeout(resolve,0));
 assert.equal(ids.hfHomeSessions.textContent,'2');
-assert.match(ids.hfHomeRecent.innerHTML,/Clean & Jerk/);
+assert.match(ids.hfHomeRecent.innerHTML,/Clean &amp; Jerk/);
 assert.ok(callbackCalls<50,'observer refresh loop detected');
 
 // Home shortcuts must invoke the app tab function.
