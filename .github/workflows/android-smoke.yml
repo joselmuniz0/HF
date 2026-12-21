@@ -1,0 +1,66 @@
+name: Android pilot device smoke test
+on:
+  push:
+    branches: [qa/android-pilot-209]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: HF-Coach-debug-apk
+          run-id: 50802325869
+          github-token: ${{ github.token }}
+          path: pilot
+      - name: Validate exact installer
+        run: |
+          cp "$(find pilot -name app-debug.apk -print -quit)" hf.apk
+          echo "e150e8a65dfa250186733f150496ba07962ee001431c94fa9408cc05f6693a37  hf.apk" | sha256sum --check
+      - name: Start Android 35 and exercise WebView
+        timeout-minutes: 12
+        run: |
+          set -eu
+          mkdir evidence
+          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sudo setfacl -m u:"$USER":rw /dev/kvm || sudo chown "$USER" /dev/kvm
+          sdkmanager 'system-images;android-35;google_apis;x86_64' 'emulator' > /tmp/sdk.log
+          echo no | avdmanager create avd -n pilot -k 'system-images;android-35;google_apis;x86_64' -d pixel_5 --force
+          emulator -avd pilot -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -no-boot-anim -camera-back none -camera-front none > /tmp/emu.log 2>&1 &
+          timeout 180 adb wait-for-device
+          for i in $(seq 1 90); do
+            [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break
+            sleep 2
+          done
+          adb shell wm size 1080x2250
+          adb shell wm density 480
+          adb shell input keyevent 82
+          adb install -r hf.apk
+          adb shell am start -W -n com.hfcoach.app/.MainActivity
+          sleep 10
+          capture(){
+            adb exec-out screencap -p > "evidence/$1.png"
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null || true
+            adb pull /sdcard/ui.xml "evidence/$1.xml" || true
+          }
+          capture panel
+          adb shell input tap 530 665
+          sleep 2
+          capture analysis
+          adb shell input tap 400 1930
+          sleep 2
+          capture athletes
+          adb shell pidof com.hfcoach.app
+          adb logcat -d -b crash > evidence/crashes.txt
+          adb logcat -d -s Capacitor/Console:E AndroidRuntime:E > evidence/errors.txt
+          if grep -q 'Process: com.hfcoach.app' evidence/crashes.txt;then exit 1;fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-209-smoke
+          path: evidence/
+          retention-days: 7
