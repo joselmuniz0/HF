@@ -72,3 +72,19 @@ if(window.HF_CENTRAL_CONFIG?.supabaseUrl && window.HF_CENTRAL_CONFIG?.supabasePu
   }
 }`);
 fs.writeFileSync(dir+'app.js',app);
+const uiSource=name=>read('scripts/ui/'+name);
+change('async function signIn() {',`async function signIn() {
+  $('loginError').textContent='';
+  $('loginBtn').disabled=true;`);
+change('  } catch (error) { message(error.message || String(error), "error"); }\n}\nasync function loadData()',`  } catch(error) {
+    if($('dashboard').hidden&&$('athleteDashboard').hidden&&$('athleteAccessPanel').hidden){
+      $('loginPanel').hidden=false;
+      $('loginError').textContent=error.message==='Invalid login credentials'?'Revisá el correo y la contraseña.':error.message||'No se pudo iniciar sesión.';
+    }else message(error.message||String(error),'error');
+  } finally { $('loginBtn').disabled=false; }
+}
+
+async function loadData()`);
+change('`Actualizado: ${data.athletes.length} atletas, ${data.evaluations.length} evaluaciones y ${data.sessions.length} sesiones.`', "'Datos del equipo actualizados.'");
+fs.writeFileSync(dir+'app.js',app+'\n'+uiSource('brand.js')+'\n'+uiSource('central.js'));
+fs.appendFileSync(dir+'styles.css','\n'+uiSource('central.css'));

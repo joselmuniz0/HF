@@ -1,0 +1,131 @@
+:root{background:#f3f6fb;color:#102440;font-family:Inter,system-ui,sans-serif;--blue:#115fd5;--night:#0b203c;--line:#dbe4ef}
+.hfi{width:21px;height:21px;flex:none;display:block}
+.hfWord{display:flex;gap:10px;align-items:center;font-size:23px;letter-spacing:-1px;font-weight:800;white-space:nowrap}
+.hfWord em{font-style:normal;color:#88c5ff}
+.hfMark{display:inline-grid;place-items:center;width:37px;height:37px;border-radius:11px;background:#1565e5;color:white}
+.hfMark svg{width:27px;height:27px;transform:rotate(-28deg)}
+body{background:#f3f6fb;min-height:100vh;color:#102440}
+button,.button-link{border-radius:10px;min-height:42px;padding:10px 15px;font-weight:650;font-size:14px;transition:background-color .15s,box-shadow .15s}
+button.primary,.primary,button[type=submit]{background:var(--blue);color:white;border:1px solid transparent}
+button:hover{filter:brightness(.95)}
+button:focus-visible,summary:focus-visible{outline:3px solid #f7ba33;outline-offset:2px}
+input,select,textarea{border:1px solid #cbd8e7;border-radius:10px;padding:12px;background:#fff;color:#102440;min-width:0;max-width:100%;font-size:15px}
+input:focus,select:focus,textarea:focus{outline:3px solid #e2eeff;border-color:#2270db}
+label{font-size:13px;color:#344861;font-weight:650}
+h2,h3,h4,.value{color:#102440;letter-spacing:-.035em}
+h2{font-size:clamp(24px,2.25vw,34px)}
+h3{font-size:20px}
+.muted,.subtle,.notice{color:#54667c;line-height:1.55}
+.topbar{background:var(--night);padding:16px clamp(15px,4vw,68px)}
+#sessionLabel{color:#cce2fc}
+.panel,.stat,.evaluation{background:white;border:1px solid var(--line);box-shadow:0 3px 9px #0a284404;border-radius:17px}
+.panel{padding:clamp(16px,2vw,28px)}
+.shell{max-width:1520px;margin:auto;padding:clamp(16px,2.5vw,40px)}
+.asLogin .topbar,.asCoach .topbar{display:none}
+.asLogin .shell{min-height:100svh;display:grid;align-items:center;max-width:1160px}
+#loginPanel:not([hidden]){display:grid;grid-template-columns:1fr 1fr;max-width:none;width:100%;min-height:590px;padding:0;border:0;box-shadow:0 20px 75px #112c5215;overflow:hidden;border-radius:26px;margin:0}
+.welcome,.workspaceBanner{background:linear-gradient(120deg,#081c37 10%,#123368 70%,#164f99);color:white;position:relative;overflow:hidden;isolation:isolate}
+.welcome{padding:42px 9%}
+.welcome h1{color:white;font-size:clamp(36px,4vw,58px);line-height:1.01;letter-spacing:-.05em;margin:14px 0}
+.welcome p{color:#ccdef7;font-size:16px;max-width:32ch;line-height:1.55}
+.pitch{margin:55px 0 220px}
+.tagline,.workspaceBanner small,.workspaceNav>strong{font-size:11px;letter-spacing:.16em;color:#a6d7ff;font-weight:750}
+.welcome .plates,.workspaceBanner .plates{position:absolute;z-index:-1;filter:drop-shadow(0 14px 14px #061c3c70)}
+.welcome .plates{width:78%;bottom:-9%;right:-3%}
+.credentials{padding:clamp(28px,5vw,72px);align-self:center}
+.credentials h2{font-size:33px;margin:0 0 6px}
+.credentials>p:first-of-type{margin:0 0 26px;color:#526780;font-size:15px}
+.credentials input{width:100%;height:48px}
+.credentials>label{display:grid;gap:8px;margin:16px 0}
+.credentials summary{font-size:14px;color:var(--blue);font-weight:650}
+.credentials #loginBtn{width:100%;margin:12px 0;min-height:48px;font-size:16px}
+.credentials .registration-box,.credentials #passwordRecoveryPanel{padding:7px 0;border:0;background:none;margin:0}
+#loginError:not(:empty){font-size:14px;padding:10px;background:#fff0ed;color:#a12418;border-radius:8px}
+.asCoach .shell{padding:30px 3vw 54px;margin-left:232px}
+.workspaceNav{position:fixed;inset:0 auto 0 0;width:232px;background:#0a203c;padding:28px 16px;overflow:auto;color:white;z-index:5;display:flex;flex-direction:column;gap:5px}
+.workspaceNav .hfWord{margin:0 10px 35px}
+.workspaceNav>strong{margin:0 12px 11px;color:#8ba8cb;font-size:10px}
+.workspaceNav button,.athNav button,.workspaceBanner button{display:flex;gap:11px;align-items:center;border:none;background:none;color:#c8dbf1;padding:13px 14px;text-align:left;font-size:14px;min-height:46px}
+.workspaceNav button:hover{background:#163455}
+.workspaceNav button[aria-current=page]{background:#1966db;color:white}
+#dashboard #hfRoleContext{display:none!important}
+.toolbar{gap:16px;align-items:center;margin:0 0 16px}
+.toolbar h2{margin:0}
+.toolbar .muted{margin:5px 0 0}
+.toolbar button{background:white;color:#244465;border:1px solid #d5e0ed;white-space:nowrap}
+#refreshBtn,#athleteRefreshBtn{background:#e2edff;color:#0953bd;border-color:#cbdffb}
+#dashboard #hfPrefs,#athleteDashboard #hfPrefs{margin:8px 0;padding:8px 0;background:transparent;border:none;font-size:14px}
+#dashboard #hfPrefs[open],#athleteDashboard #hfPrefs[open]{background:white;padding:16px}
+#dashboard #hfPrefs summary,#athleteDashboard #hfPrefs summary{color:#285a98}
+#status,#athletePortalStatus{margin:6px 0 15px;font-size:13px}
+.stats{display:flex;gap:16px;margin:12px 0 20px}
+.stat{flex:1;min-width:0;padding:20px;position:relative}
+.stat .value{color:#10284b;font-size:30px;line-height:1.15;font-weight:750}
+.stat .label{color:#506785;font-size:14px;margin-top:5px}
+#stats .stat:after{content:'';position:absolute;top:22px;right:20px;width:34px;height:26px;background:linear-gradient(to top,#aacfff 45%,transparent 45%) left bottom/7px 100% no-repeat,linear-gradient(to top,#4b94fa 70%,transparent 70%) center bottom/7px 100% no-repeat,linear-gradient(#155fcb,#155fcb) right bottom/7px 100% no-repeat}
+.workspaceBanner{border-radius:20px;padding:26px 30px;margin-bottom:20px}
+.workspaceBanner h3{color:white;font-size:clamp(21px,2vw,30px);margin:6px 0 20px;letter-spacing:-.04em}
+.workspaceBanner .plates{width:265px;top:50%;right:2%;transform:translateY(-50%)}
+.workspaceBanner>div>div{display:flex;gap:10px;flex-wrap:wrap}
+.workspaceBanner button{background:#ffffff18;border:1px solid #ffffff3d;color:white;font-size:14px;min-height:42px;padding:10px 15px}
+.workspaceBanner button:first-child{background:#ffd05c;color:#102443}
+.workspaceBanner button:hover{box-shadow:0 0 0 2px #a6d7ff}
+.section-head{align-items:center;gap:12px}
+.section-head h3{margin:0}
+.section-head p{margin:5px 0}
+.table-wrap{border-radius:10px;overflow-x:auto}
+table{font-size:14px}
+th{color:#4f6581;background:#f0f5fb;font-size:12px;font-weight:650}
+th,td{padding:13px 10px;border-color:#e5ecf5}
+tr:hover td{background:#f8fbff}
+button[data-view-athlete-evaluations],button[data-publish-plan]{color:#0755bd;background:#edf4ff;border:0;white-space:nowrap}
+#dashboard form,.hfRow,details.hf-video-analysis{border-radius:13px;border-color:var(--line);scroll-margin-top:24px}
+.athNav{display:flex;gap:5px;background:#e6edf7;padding:5px;border-radius:15px;margin:18px 0}
+.athNav button{justify-content:center;color:#355273;flex:1;font-size:14px}
+.athNav button[aria-current=page]{background:#fff;color:#0d59c6;box-shadow:0 2px 6px #22456913}
+#athletePlans .weekHead{background:linear-gradient(115deg,#0a203c,#154680);padding:22px}
+#athletePlans .weekHead button[type=button]{background:#ffcf5a!important;width:fit-content}
+#athleteDashboard{max-width:1200px}
+@media screen{.uiInactive{display:none!important}}
+@media(max-width:1130px){.workspaceBanner .plates{right:-45px;width:225px}.toolbar{flex-wrap:wrap}}
+@media(max-width:980px){
+.asCoach .shell{margin:0;padding:16px}
+.workspaceNav{position:static;flex-direction:row;width:auto;margin:-16px -16px 20px;padding:10px 12px;overflow:auto}
+.workspaceNav button{flex:none;white-space:nowrap;min-height:42px;padding:10px 14px}
+.workspaceNav .hfWord,.workspaceNav>strong{display:none}
+.asCoach .topbar{display:flex}
+}
+@media(max-width:760px){
+.asLogin .shell{padding:0;align-items:start;background:white}
+#loginPanel:not([hidden]){grid-template-columns:1fr;border-radius:0;min-height:0}
+.welcome{padding:20px 24px;min-height:114px;display:flex;align-items:center}
+.welcome .plates{width:150px;right:-22px;bottom:-12px}
+.pitch{display:none}
+.credentials{padding:26px 22px}
+.credentials h2{font-size:27px}
+.topbar{display:flex;gap:12px;padding:13px 16px}
+.hfWord{font-size:19px}
+#sessionLabel{font-size:11px;max-width:48%;overflow-wrap:anywhere}
+.toolbar{display:block}
+.toolbar .actions{display:flex;flex-wrap:wrap;margin-top:10px;gap:6px}
+.toolbar button{padding:8px;font-size:12px}
+#dashboard .stats,#athleteDashboard .stats{gap:7px}
+#dashboard .stat,#athleteDashboard .stat{padding:10px 8px}
+#stats .stat:after{display:none}
+.stat .label{font-size:11px;overflow-wrap:anywhere}
+.stat .value{font-size:21px}
+.workspaceBanner{padding:18px}
+.workspaceBanner .plates{display:none}
+.workspaceBanner>div>div{gap:6px}
+.workspaceBanner button{padding:8px 10px;gap:5px;font-size:12px}
+.athNav{margin:12px 0;gap:2px;padding:4px}
+.athNav button{min-width:0;flex-direction:column;gap:5px;padding:9px 0;font-size:clamp(9px,2.55vw,12px)}
+#athletePlans .weekHead{padding:15px}
+#athletePlans .weekHead button[type=button]{width:100%}
+#dashboard .section-head{flex-wrap:wrap}
+#dashboard .section-head input{width:100%}
+#dashboard .panel,#dashboard .panel *{min-width:0;max-width:100%}
+#dashboard .data-form,#dashboard .form-grid-two,.hf-video-form{grid-template-columns:minmax(0,1fr)}
+}
+@media print{.workspaceNav,.workspaceBanner,.athNav,#hfPrefs{display:none!important}.asCoach .shell{margin:0;padding:0}}
+@media(max-width:760px){#athleteDashboard:not([hidden]){display:flex;flex-direction:column}#athleteDashboard #athleteSummary{order:10}#athleteDashboard>*{min-width:0}}
