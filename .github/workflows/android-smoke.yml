@@ -33,8 +33,8 @@ jobs:
           set -eu
           mkdir -p evidence
           adb logcat -c
-          adb shell wm size 1080x2250
-          adb shell wm density 480
+          adb shell wm size 720x1500
+          adb shell wm density 320
           adb shell input keyevent 82
           adb install -r hf.apk
           apk="$(find update -name app-debug.apk -print -quit)"
@@ -42,28 +42,28 @@ jobs:
           sha256sum "$apk" > evidence/digest.txt
           adb install -r "$apk"
           adb shell am start -W -n com.hfcoach.app/.MainActivity
-          sleep 10
+          sleep 6
           capture(){
-            adb exec-out screencap -p > "evidence/$1.png" || (adb wait-for-device && adb exec-out screencap -p > "evidence/$1.png")
+            adb shell screencap -p /sdcard/check.png && adb pull /sdcard/check.png "evidence/$1.png"
             adb shell uiautomator dump /sdcard/ui.xml >/dev/null || true
             adb pull /sdcard/ui.xml "evidence/$1.xml" || true
           }
           capture panel
-          adb shell input tap 330 730
+          adb shell input tap 220 487
           sleep 2
           capture analysis
-          adb shell input tap 500 1090
+          adb shell input tap 333 727
           sleep 2
           capture selector
           adb shell input keyevent 4
           sleep 1
-          adb shell input tap 325 2070
+          adb shell input tap 217 1380
           sleep 2
           capture athletes
-          adb shell input tap 100 2070
+          adb shell input tap 67 1380
           sleep 2
           capture home
-          adb shell input tap 295 920
+          adb shell input tap 197 613
           sleep 8
           capture central
           adb shell pidof com.hfcoach.app
@@ -76,10 +76,12 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@v2
         timeout-minutes: 12
         with:
-          api-level: 35
+          api-level: 34
           target: google_apis
           arch: x86_64
-          profile: pixel_5
+          profile: pixel_4
+          ram-size: 3072M
+          cores: 2
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           script: bash test-apk.sh
