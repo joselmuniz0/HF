@@ -21,21 +21,11 @@ jobs:
         run: |
           cp "$(find pilot -name app-debug.apk -print -quit)" hf.apk
           echo "e150e8a65dfa250186733f150496ba07962ee001431c94fa9408cc05f6693a37  hf.apk" | sha256sum --check
-      - name: Start Android 35 and exercise WebView
-        timeout-minutes: 12
+      - name: Define device checks
         run: |
+          cat > test-apk.sh <<'CHECKS'
           set -eu
-          mkdir evidence
-          export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
-          sudo setfacl -m u:"$USER":rw /dev/kvm || sudo chown "$USER" /dev/kvm
-          sdkmanager 'system-images;android-35;google_apis;x86_64' 'emulator' > /tmp/sdk.log
-          echo no | avdmanager create avd -n pilot -k 'system-images;android-35;google_apis;x86_64' -d pixel_5 --force
-          emulator -avd pilot -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -no-boot-anim -camera-back none -camera-front none > /tmp/emu.log 2>&1 &
-          timeout 180 adb wait-for-device
-          for i in $(seq 1 90); do
-            [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break
-            sleep 2
-          done
+          mkdir -p evidence
           adb shell wm size 1080x2250
           adb shell wm density 480
           adb shell input keyevent 82
@@ -58,6 +48,19 @@ jobs:
           adb logcat -d -b crash > evidence/crashes.txt
           adb logcat -d -s Capacitor/Console:E AndroidRuntime:E > evidence/errors.txt
           if grep -q 'Process: com.hfcoach.app' evidence/crashes.txt;then exit 1;fi
+          CHECKS
+      - name: Enable emulation on hosted runner
+        run: sudo chown "$USER" /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 12
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: bash test-apk.sh
       - if: always()
         uses: actions/upload-artifact@v4
         with:
